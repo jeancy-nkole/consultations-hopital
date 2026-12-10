@@ -1,45 +1,5 @@
--- ============================================================
--- Script de génération de données de test
--- Hôpital Militaire de Kikwit
--- Utilise les noms de la liste fournie, sauf ceux déjà utilisés
--- ============================================================
 
 USE hosto_BD;
-
--- --------------------------------------------
--- 1. Insertion des patients
--- --------------------------------------------
--- On utilise les noms de la liste, sauf :
--- Kifumu Yongo Robert (Dr-pediatre1)
--- Matalatala Nkole Jeancy (admin1)
--- Kuyivula Pakayi Romantique (Dr-générale1)
--- Kalem Dadilène (infirmiere1)
-
--- Liste des patients à insérer :
--- Burandinga Pekepeke Chadrack
--- Yolo Ngondo Michael
--- Kibula Kiniama Gédeon
--- Kidi Fatiki Irène
--- Kolosa Ntenge Patrick
--- Kudifedila Mayele Samuel
--- Kuzituka Sona Inesse
--- Mabenga Massay
--- Madidi Edo
--- Makayi Mapangu Papy
--- Makumba Makumba
--- Mandanga Mukidi Tycha
--- Matalatala Makanisa Samuel
--- Muboma Elie
--- Mukidi Gradim
--- Mundelay Christian
--- Mwanza Matondo Joseph
--- Ngunza Ngunu Grace
--- Sieta Fabien Serge
--- Sumbu Sanyanke Felly
--- Betani
-
--- On va insérer 15 patients (par exemple).
--- Identifiants uniques : F-2026-XXXXX, numéros séquentiels.
 
 INSERT INTO patients (identifiant_unique, type_patient, nom, postnom, prenom, date_naissance, sexe, adresse_avenue, adresse_quartier, adresse_commune, telephone_patient, nom_proche, telephone_proche, unite, grade, matricule, lieu_naissance)
 VALUES
@@ -59,17 +19,7 @@ VALUES
 ('F-2026-00014', 'AD', 'Muboma', 'Elie', 'Elie', '1993-03-22', 'M', 'Avenue de l''État-Major', 'Quartier 14', 'Kikwit', '0945678901', 'Elie', '0754321098', 'Bataillon 3', 'Lieutenant', 'MIL-003', 'Kikwit'),
 ('F-2026-00015', 'NAD', 'Mukidi', 'Gradim', 'Gradim', '1997-11-11', 'M', 'Avenue de la Solidarité', 'Quartier 15', 'Kikwit', '0956789012', 'Gradim', '0743210987', NULL, NULL, NULL, 'Kikwit');
 
--- --------------------------------------------
 -- 2. Insertion des consultations
--- --------------------------------------------
--- On va créer entre 1 et 3 consultations par patient, avec des statuts variés.
--- Services possibles : Médecine générale, Pédiatrie, Cardiologie, Gynécologie, Chirurgie.
--- Identifiants : C-2026-XXXXX
-
--- Utilisation de procédure ou de blocs pour générer des données aléatoires.
--- Comme SQL ne permet pas facilement de boucler, nous allons insérer manuellement quelques consultations.
-
--- Pour simplifier, nous allons créer un ensemble de consultations avec des identifiants séquentiels.
 
 INSERT INTO consultations (patient_id, identifiant_consultation, user_infirmier_id, user_medecin_id, motif, date_consultation, statut, service)
 VALUES
@@ -106,9 +56,9 @@ VALUES
 -- Patient 15 (Mukidi Gradim)
 (15, 'C-2026-00017', 7, 3, 'Fièvre et vomissements', '2026-08-15', 'en_attente', 'Pédiatrie');
 
--- --------------------------------------------
+
 -- 3. Constantes vitales pour certaines consultations
--- --------------------------------------------
+
 INSERT INTO constantes_vitales (consultation_id, tension_arterielle, pouls, frequence_cardiaque, temperature, taille, poids)
 VALUES
 (1, '120/80', 72, 75, 37.0, 175, 70.0),
@@ -124,9 +74,8 @@ VALUES
 (16, '125/75', 74, 76, 37.1, 178, 80.0),
 (17, '120/70', 72, 74, 37.0, 170, 75.0);
 
--- --------------------------------------------
 -- 4. Diagnostics pour certaines consultations
--- --------------------------------------------
+
 INSERT INTO diagnostics (consultation_id, intitule, contenu)
 VALUES
 (1, 'Paludisme', 'Test de goutte épaisse positif. Traitement par antipaludéens prescrit.'),
@@ -143,11 +92,7 @@ VALUES
 (17, 'Gastroentérite', 'Vomissements et diarrhée. Réhydratation orale.'),
 (17, 'Déshydratation modérée', 'Perte de liquide importante. Apport hydrique à augmenter.');
 
--- --------------------------------------------
 -- 5. Examens prescrits (internes et externes)
--- --------------------------------------------
--- On va prescrire des examens pour plusieurs consultations.
--- Les examens sont des libellés prédéfinis (comme dans le formulaire).
 
 INSERT INTO examens_prescrits (consultation_id, user_medecin_id, libelle, type_examen, statut)
 VALUES
@@ -185,11 +130,7 @@ VALUES
 -- Consultation 17 (en_attente) : examens internes en attente
 (17, 3, 'TDR Malaria', 'interne', 'en_attente');
 
--- --------------------------------------------
 -- 6. Résultats d'examens (pour les examens réalisés)
--- --------------------------------------------
--- On insère des résultats pour les examens avec statut 'realise'.
--- On utilise les laborantins existants (id 9 et 10).
 
 INSERT INTO resultats_examens (examen_id, user_laborantin_id, valeur, unite, reference, commentaire)
 VALUES
@@ -210,12 +151,8 @@ VALUES
 -- Examen 8 (Créatininémie) - consultation 15
 (16, 9, '85', 'µmol/L', '60-110', 'Normal');
 
--- --------------------------------------------
 -- 7. Ordonnances pour certaines consultations
--- --------------------------------------------
--- On va créer des ordonnances pour les consultations terminées ou en cours.
 
--- Ordonnance 1 (consultation 1)
 INSERT INTO ordonnances (numero_ordonnance, consultation_id, user_medecin_id, date_ordonnance, instructions, medicament, posologie, duree, voie_administration, qsp, ligne_num)
 VALUES
 ('ORD-2026-00001', 1, 2, '2026-08-01', 'À prendre après les repas', 'Paracétamol', '500 mg', '7 jours', 'orale', '1 boîte', 1),
