@@ -1,0 +1,8 @@
+@media print {
+    body { background: white; font-size: 12pt; margin: 1.5cm; }
+    .header, .footer, .nav-menu, .btn, .actions, .no-print { display: none !important; }
+    .container, .page-container, .pre-fiche-container { max-width: 100%; margin: 0; padding: 0; border: none !important; box-shadow: none !important; }
+    .constantes-cell, .diagnostic-row { background: white !important; border-color: #000 !important; }
+    .table th { background: #333 !important; color: #fff !important; -webkit-print-color-adjust: exact; }
+    .page-break { page-break-before: always; }
+}
